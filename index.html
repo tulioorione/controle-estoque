@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Estoque</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <h2>Estoque de produtos</h2>
+
+    <!-- Tabela onde os produtos cadastrados serão exibidos -->
+    <table id="product-table">
+        <thead>
+            <tr>
+                <th>Ações</th>
+                <th>Código</th>
+                <th>Descrição</th>
+                <th>Preço (R$)</th>
+                <th>Quantidade</th>
+            </tr>
+        </thead>
+
+        <!-- Corpo da tabela preenchido via JavaScript -->
+        <tbody id="product-table-body"></tbody>    
+    </table>
+
+    <!-- Mostra o valor total do estoque -->
+    <p id="total-stock"></p>
+
+    <h3>Cadastrar Produto</h3>
+
+    <!-- Formulário para cadastro -->
+    <div class="form-container">
+    <form id="product-form">
+
+        <label for="product-code">Codigo do Produto</label>
+        <input type="text" id="product-code">
+
+        <label for="product-description">Descrição do Produto</label>
+        <input type="text" id="product-description">
+
+        <label for="product-price">Preço</label>
+        <input type="number" id="product-price">
+
+        <label for="product-quantity">Quantidade</label>
+        <input type="number" id="product-quantity">
+
+        <!-- Botão que dispara o cadastro -->
+        <button id="submit-button">Cadastrar</button>
+    </form>
+    </div>
+
+    <p id="message"></p>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
