@@ -1,8 +1,8 @@
 # Controle de Estoque
 
-Projeto simples de **Controle de Estoque** desenvolvido com **HTML, CSS e JavaScript**, com foco no **aprendizado prático** de lógica de programação e manipulação do DOM.
+Projeto simples de Controle de Estoque desenvolvido com HTML, CSS e JavaScript, criado durante meus estudos em desenvolvimento front-end.
 
-Este projeto faz parte do meu processo de estudos em desenvolvimento front-end e foi criado com o objetivo de **consolidar conceitos fundamentais**, não de ser uma aplicação completa ou comercial.
+A ideia desse projeto surgiu como uma forma prática de aplicar conceitos básicos de lógica de programação, organização de código e manipulação do DOM, entendendo melhor como essas partes se conectam na prática.
 
 ---
 
@@ -41,21 +41,23 @@ O principal objetivo deste projeto é **praticar e aprofundar conhecimentos** em
 
 ## Aprendizados
 
-Durante o desenvolvimento deste projeto, estou trabalhando principalmente em:
+Esse projeto tem me ajudado a entender melhor, na prática:
 
-- Entendimento de caminhos relativos de arquivos
-- Separação de responsabilidades (HTML, CSS e JS)
-- Uso correto de commits no Git
-- Criação de projetos versionados desde o início
+- como organizar um projeto front-end desde o início
+- a importância de separar HTML, CSS e JavaScript
+- como pequenos detalhes (como caminhos de arquivos) impactam o funcionamento da aplicação
+- o uso do Git para versionar meus estudos e acompanhar minha evolução
 
 ---
 
 ## Próximos Passos
 
-- Implementar a lógica de cadastro de produtos
-- Criar funcionalidades de adicionar e remover itens do estoque
-- Melhorar a organização do JavaScript
-- Evoluir a interface conforme novos aprendizados
+Conforme avanço nos estudos, pretendo evoluir este projeto adicionando:
+
+- lógica de cadastro de produtos
+- inclusão e remoção de itens do estoque
+- melhorias visuais simples
+- organização progressiva do código JavaScript
 
 ---
 
