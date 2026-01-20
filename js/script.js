@@ -1,190 +1,169 @@
+// ===============================
+// Seleção dos elementos
+// ===============================
+const form = document.getElementById("product-form");
+const codeInput = document.getElementById("product-code");
+const descriptionInput = document.getElementById("product-description");
+const priceInput = document.getElementById("product-price");
+const quantityInput = document.getElementById("product-quantity");
+const tableBody = document.getElementById("product-table-body");
+const totalStock = document.getElementById("total-stock");
+const message = document.getElementById("message");
 
-        // Captura o botão de cadastro
-        const submitButton = document.getElementById("submit-button");
+// ===============================
+// Evento de submit do formulário
+// ===============================
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-        // Evento de clique no botão
-        submitButton.addEventListener("click", function(event) {
-            // Evita o reload da página ao enviar o form
-            event.preventDefault();
+    const product = {
+        code: codeInput.value.trim(),
+        description: descriptionInput.value.trim(),
+        price: Number(priceInput.value),
+        quantity: Number(quantityInput.value)
+    };
 
-            // Captura os valores dos campos
-            const productCode = document.getElementById("product-code").value;
-            if(productCode === "") {
-                showMessage("O código do produto precisa ser informado!", "error");
-                return;
-            }
+    // Validações
+    if (product.code === "") {
+        showMessage("O código do produto precisa ser informado!", "error");
+        return;
+    }
 
-            const description = document.getElementById("product-description").value;
-            if(description === "") {
-                showMessage("A descrição do produto precisa ser informado!", "error");
-                return;
-            }
+    if (product.description === "") {
+        showMessage("A descrição do produto precisa ser informada!", "error");
+        return;
+    }
 
-            const price = document.getElementById("product-price").value;
-            if(price <= 0) {
-                showMessage("O preço é menor ou igual a 0. Por favor informe um novo valor!", "error");
-                return;
-            }
+    if (product.price <= 0) {
+        showMessage("O preço deve ser maior que 0.", "error");
+        return;
+    }
 
-            const quantity = document.getElementById("product-quantity").value;
-            if (quantity === "") {
-                showMessage("A quantidade precisa ser informada!", "error");
-                return;
-            }
+    if (product.quantity < 0 || product.quantity === "") {
+        showMessage("A quantidade precisa ser válida.", "error");
+        return;
+    }
 
-            if(quantity < 0){ 
-                showMessage("A quantidade não pode ser menor que 0. Por favor informe um novo valor!", "error");
-                return;
-            }
+    // Verifica duplicidade de código
+    for (let row of tableBody.rows) {
+        if (row.cells[1].textContent === product.code) {
+            showMessage("Já existe um produto com esse código.", "error");
+            return;
+        }
+    }
 
-            // Referência ao corpo da tabela
-            const tableBody = document.getElementById("product-table-body");
-            const rows = tableBody.getElementsByTagName("tr");
+    addProductToTable(product);
+    calculateTotalStock();
+    saveProducts();
 
-            // Verifica se já existe um produto com o mesmo código
-            for (let row of rows) {
-                const existingCode = row.getElementsByTagName("td")[1].textContent;
-                if (existingCode === productCode) {
-                    showMessage("Já existe um produto com esse código.", "error");
-                    return;
-                }
-            }
+    console.log(product); // AGORA APARECE NO CONSOLE
 
-            // Cria uma nova linha para a tabela
-            const tableRow = document.createElement("tr");
+    form.reset();
+    showMessage("Produto cadastrado com sucesso!", "success");
+});
 
-            // Botão de excluir
-            const actionCell = document.createElement("td");
-            const deleteButton = document.createElement("button");
-            deleteButton.textContent = "Excluir";
+// ===============================
+// Função para adicionar produto
+// ===============================
+function addProductToTable(product) {
+    const row = document.createElement("tr");
 
-            deleteButton.addEventListener("click", function () {
-                tableRow.remove();
-                calculateTotalStock();
-                saveProducts();
-            });
+    // Botão excluir
+    const actionCell = document.createElement("td");
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Excluir";
 
-            actionCell.appendChild(deleteButton);
+    deleteButton.addEventListener("click", function () {
+        row.remove();
+        calculateTotalStock();
+        saveProducts();
+    });
 
-            // Células com os dados do produto
-            const codeCell = document.createElement("td");
-            codeCell.textContent = productCode;
+    actionCell.appendChild(deleteButton);
 
-            const descriptionCell = document.createElement("td");
-            descriptionCell.textContent = description;
+    // Outras células
+    const codeCell = document.createElement("td");
+    codeCell.textContent = product.code;
 
-            const priceCell = document.createElement("td");
-            priceCell.textContent = Number(price).toFixed(2);
+    const descriptionCell = document.createElement("td");
+    descriptionCell.textContent = product.description;
 
-            const quantityCell = document.createElement("td");
-            quantityCell.textContent = quantity;
+    const priceCell = document.createElement("td");
+    priceCell.textContent = product.price.toFixed(2);
 
-            // Monta a linha na ordem correta
-            tableRow.appendChild(actionCell);
-            tableRow.appendChild(codeCell);
-            tableRow.appendChild(descriptionCell);
-            tableRow.appendChild(priceCell);
-            tableRow.appendChild(quantityCell);
+    const quantityCell = document.createElement("td");
+    quantityCell.textContent = product.quantity;
 
-            // Adiciona a linha na tabela
-            tableBody.appendChild(tableRow);
+    // Montagem da linha
+    row.appendChild(actionCell);
+    row.appendChild(codeCell);
+    row.appendChild(descriptionCell);
+    row.appendChild(priceCell);
+    row.appendChild(quantityCell);
 
-            // Atualiza o total e salva no localStorage
-            calculateTotalStock();
-            saveProducts();
+    tableBody.appendChild(row);
+}
 
-            // Limpa o formulário após o cadastro
-            document.getElementById("product-form").reset();
+// ===============================
+// Calcula o total do estoque
+// ===============================
+function calculateTotalStock() {
+    let total = 0;
 
-            showMessage("Produto cadastrado com sucesso!", "success");
+    for (let row of tableBody.rows) {
+        const price = Number(row.cells[3].textContent);
+        const quantity = Number(row.cells[4].textContent);
+        total += price * quantity;
+    }
+
+    totalStock.textContent = `Valor total do estoque: R$ ${total.toFixed(2)}`;
+}
+
+// ===============================
+// Salva no localStorage
+// ===============================
+function saveProducts() {
+    const products = [];
+
+    for (let row of tableBody.rows) {
+        products.push({
+            code: row.cells[1].textContent,
+            description: row.cells[2].textContent,
+            price: row.cells[3].textContent,
+            quantity: row.cells[4].textContent
         });
+    }
 
-        // Calcula o valor total do estoque
-        function calculateTotalStock() {
-            const tableBody = document.getElementById("product-table-body");
-            const rows = tableBody.getElementsByTagName("tr");
+    localStorage.setItem("products", JSON.stringify(products));
+}
 
-            let total = 0;
+// ===============================
+// Carrega dados ao abrir a página
+// ===============================
+window.onload = function () {
+    const savedProducts = JSON.parse(localStorage.getItem("products")) || [];
 
-            for (let row of rows) {
-                const price = Number(row.getElementsByTagName("td")[3].textContent);
-                const quantity = Number(row.getElementsByTagName("td")[4].textContent);
-                total += price * quantity;
-            }
+    savedProducts.forEach(product => {
+        addProductToTable({
+            code: product.code,
+            description: product.description,
+            price: Number(product.price),
+            quantity: Number(product.quantity)
+        });
+    });
 
-            document.getElementById("total-stock").textContent =
-                `Valor total do estoque: R$ ${total.toFixed(2)}`;
-        }
+    calculateTotalStock();
+};
 
-        // Salva os produtos no localStorage
-        function saveProducts() {
-            const rows = document.querySelectorAll("#product-table-body tr");
-            const products = [];
+// ===============================
+// Mensagens para o usuário
+// ===============================
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = type === "error" ? "message-error" : "message-success";
+    message.style.display = "block";
 
-            rows.forEach(row => {
-                const cells = row.getElementsByTagName("td");
-                products.push({
-                    code: cells[1].textContent,
-                    description: cells[2].textContent,
-                    price: cells[3].textContent,
-                    quantity: cells[4].textContent
-                });
-            });
-
-            localStorage.setItem("products", JSON.stringify(products));
-        }
-
-        // Carrega os produtos salvos quando a página abre
-        window.onload = function () {
-            const savedProducts = JSON.parse(localStorage.getItem("products")) || [];
-
-            savedProducts.forEach(product => {
-                const tableBody = document.getElementById("product-table-body");
-                const tableRow = document.createElement("tr");
-
-                const actionCell = document.createElement("td");
-                const deleteButton = document.createElement("button");
-                deleteButton.textContent = "Excluir";
-
-                deleteButton.addEventListener("click", function () {
-                    tableRow.remove();
-                    calculateTotalStock();
-                    saveProducts();
-                });
-
-                actionCell.appendChild(deleteButton);
-
-                const codeCell = document.createElement("td");
-                codeCell.textContent = product.code;
-
-                const descriptionCell = document.createElement("td");
-                descriptionCell.textContent = product.description;
-
-                const priceCell = document.createElement("td");
-                priceCell.textContent = Number(product.price).toFixed(2);
-
-                const quantityCell = document.createElement("td");
-                quantityCell.textContent = product.quantity;
-
-                tableRow.appendChild(actionCell);
-                tableRow.appendChild(codeCell);
-                tableRow.appendChild(descriptionCell);
-                tableRow.appendChild(priceCell);
-                tableRow.appendChild(quantityCell);
-
-                tableBody.appendChild(tableRow);
-            });
-
-            calculateTotalStock();
-        };
-        function showMessage(text, type) {
-            const message = document.getElementById("message");
-
-            message.textContent = text;
-            message.className = type === "error" ? "message-error" : "message-success";
-            message.style.display = "block";
-
-            setTimeout(() => {
-                message.style.display = "none";
-            }, 3000);
-        }
+    setTimeout(() => {
+        message.style.display = "none";
+    }, 3000);
+}
