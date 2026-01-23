@@ -59,10 +59,3 @@ Conforme avanço nos estudos, pretendo evoluir este projeto adicionando:
 - melhorias visuais simples
 - organização progressiva do código JavaScript
 
----
-
-## Autor
-
-**Tulio Orione**  
-Estudante de Engenharia de Software  
-Em busca de oportunidade de estágio em desenvolvimento
