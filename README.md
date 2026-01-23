@@ -49,6 +49,8 @@ Esse projeto tem me ajudado a entender melhor, na prática:
 - o uso do Git para versionar meus estudos e acompanhar minha evolução
 
 ---
+## 📸 Screenshots
+<img width="1920" height="800" alt="image" src="https://github.com/user-attachments/assets/b39c5b10-2f66-4150-ad0e-2c8802e184e7" />
 
 ## Próximos Passos
 
